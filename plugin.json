@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "octoshopx-shopify",
+  "displayName": "OCTOshopX Shopify SEO, AEO & Store Manager",
+  "version": "0.1.0",
+  "description": "Shopify product, collection, page and article tools with public-store SEO, AEO and funnel diagnostics.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Audit this Shopify product page for AI-search readiness",
+    "Find discoverability and SEO issues in my Shopify products",
+    "Review and update the SEO of this one Shopify product"
+  ],
+  "category": "Marketing",
+  "keywords": [
+    "shopify",
+    "seo",
+    "aeo",
+    "store-management",
+    "mcp"
+  ],
+  "author": {
+    "name": "OCTOplux",
+    "url": "https://octoplux.com"
+  },
+  "homepage": "https://octoplux.com/shopify-mcp-vs-official/",
+  "repository": "https://github.com/octopluxai/octoshopx-shopify-antigravity-plugin",
+  "license": "Apache-2.0",
+  "skills": [
+    "./skills"
+  ]
+}
