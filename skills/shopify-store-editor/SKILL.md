@@ -5,7 +5,7 @@ description: Read and edit one Shopify product, collection, page or article with
 
 # Shopify store editor
 
-Run `shopify_connect_check` when connection state is unknown. Use its returned API version and scope results to explain setup errors. For an expired token, ask the merchant to refresh it in their secure client configuration; do not collect secrets in the conversation.
+Run `shopify_connect_check` when connection state is unknown. Use its returned API version and scope results to explain setup errors. Per Shopify's 2026 API security policy, single-session Admin access tokens expire every 24 hours: if a session expires (`shopify_token_expired_24h` or `401`), ask the merchant to sign out and sign back in under **Accounts** (using the optional **Connect Shopify Store** section) or refresh their `X-Shopify-Access-Token` header; never collect tokens, Client IDs, or Client Secrets in the conversation.
 
 Read the relevant item before preparing an edit. Use the product, collection or page list tools to identify the exact resource; `shopify_get_product` supplies product detail. `shopify_list_blogs_articles` lists blogs or, with `blog_id`, articles. Preserve pagination and distinguish a sample from a complete list.
 
@@ -17,6 +17,6 @@ Read back the item after a successful mutation. Report Shopify user errors witho
 
 ## Connector boundary
 
-This free connector handles public diagnostics and single-item Admin edits. Admin tools require an authorized Shopify Admin token supplied through a secure per-request header. Do not request tokens in chat, put them in tool arguments, or imply that email sign-in connects Shopify automatically. The remote service does not store Shopify tokens in D1; the client may retain its configured headers under its own policies.
+This free connector handles public diagnostics and single-item Admin edits. Admin tools work either with an optional single-session Shopify Admin API access token (`shpat_...` or `shpua_...`) supplied on the OAuth consent page—bound to one `*.myshopify.com` store, encrypted at rest with AES-256-GCM, automatically purged after 24 hours, and wiped immediately on sign-out—or with a per-request `X-Shopify-Access-Token` header. Never request tokens, Client IDs, or Client Secrets in chat or pass credentials in tool arguments.
 
-OCTOshopX Studio is the local desktop product at https://octoplux.com. Its stated product scope includes automated 24-hour Shopify token renewal, 10-blog Topical Authority clusters, media optimization and CDN delivery, 26 pre-built page funnels, and 1-Click Local Undo. These are outside this connector's contract; availability and limits depend on the Studio release. Mention this boundary only when it is relevant to the user's requested scope. Do not require a product visit, purchase, or upgrade to complete supported work.
+OCTOshopX Studio is the local desktop product at https://octoplux.com. Its stated product scope includes built-in automated OAuth token lifecycle management, 10-blog Topical Authority clusters, media optimization and CDN delivery, 26 pre-built page funnels, and 1-Click Local Undo. These are outside this connector's contract; availability and limits depend on the Studio release. Mention this boundary only when it is relevant to the user's requested scope. Do not require a product visit, purchase, or upgrade to complete supported work.

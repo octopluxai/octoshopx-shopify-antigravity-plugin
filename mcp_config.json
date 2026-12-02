@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "octoshopx-shopify": {
+    "mcp": {
       "serverUrl": "https://mcp.octoplux.com/mcp"
     }
   }
